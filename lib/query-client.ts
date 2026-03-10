@@ -1,24 +1,33 @@
 import { fetch } from "expo/fetch";
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
 
+import { Platform } from "react-native";
+
 /**
  * Gets the base URL for the Express API server
- * Uses EXPO_PUBLIC_DOMAIN if available (Expo Go dev), fallback to Railway production
+ * Uses EXPO_PUBLIC_DOMAIN if available (Expo Go dev), fallback to current origin on web,
+ * or the hardcoded production URL for APK.
  * @returns {string} The API base URL
  */
 export function getApiUrl(): string {
-  let host = process.env.EXPO_PUBLIC_DOMAIN;
-
-  if (!host) {
-    // Production: use Railway server
-    return "https://triumphant-curiosity-production.up.railway.app";
+  // 1. Check for environment variable (used in Expo Go and development)
+  if (process.env.EXPO_PUBLIC_DOMAIN) {
+    const host = process.env.EXPO_PUBLIC_DOMAIN;
+    const hasPort = host.includes(":");
+    // In Replit dev, we usually need port 5000 for the backend
+    const fullHost = hasPort ? host : `${host}:5000`;
+    return `https://${fullHost}`;
   }
 
-  // For Replit dev domain, add port 5000
-  const hasPort = host.includes(":");
-  const fullHost = hasPort ? host : `${host}:5000`;
-  
-  return `https://${fullHost}`;
+  // 2. On Web, if we're in production (no EXPO_PUBLIC_DOMAIN), 
+  // we usually serve the frontend from the same domain as the API.
+  if (Platform.OS === "web" && typeof window !== "undefined") {
+    return window.location.origin;
+  }
+
+  // 3. Fallback for APK/Native production build
+  // IMPORTANT: Update this to your latest Railway URL
+  return "https://khoudar-production.up.railway.app";
 }
 
 async function throwIfResNotOk(res: Response) {
