@@ -27,7 +27,7 @@ export function getApiUrl(): string {
 
   // 3. Fallback for APK/Native production build
   // IMPORTANT: Update this to your latest Railway URL
-  return "https://hurouf-l-magherib-production.up.railway.app";
+  return "https://khoudar-production.up.railway.app";
 }
 
 async function throwIfResNotOk(res: Response) {
