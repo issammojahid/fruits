@@ -21,7 +21,7 @@ export function getApiUrl(): string {
 
   // 2. On Web, if we're in production (no EXPO_PUBLIC_DOMAIN), 
   // we usually serve the frontend from the same domain as the API.
-  if (Platform.OS === "web" && typeof window !== "undefined") {
+  if (Platform.OS === "web") {
     return window.location.origin;
   }
 

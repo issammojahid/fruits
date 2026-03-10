@@ -17,12 +17,14 @@ export function SocketProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const url = getApiUrl();
+    console.log("Connecting to socket at:", url);
     const s = io(url, {
-      transports: ["websocket"],
+      transports: ["websocket", "polling"],
       autoConnect: true,
       reconnection: true,
       reconnectionAttempts: 10,
       reconnectionDelay: 1000,
+      forceNew: true
     });
 
     globalSocket = s;
