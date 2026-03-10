@@ -195,7 +195,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   const io = new SocketServer(httpServer, {
     cors: { origin: "*", methods: ["GET", "POST"], credentials: true },
-    transports: ["websocket", "polling"],
+    transports: ["websocket"],
+    allowEIO3: true,
   });
 
   io.on("connection", (socket) => {

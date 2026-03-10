@@ -18,7 +18,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const url = getApiUrl();
     const s = io(url, {
-      transports: ["websocket", "polling"],
+      transports: ["websocket"],
       autoConnect: true,
       reconnection: true,
       reconnectionAttempts: 10,

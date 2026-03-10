@@ -61,6 +61,7 @@ export function createRoom(
   withAI: boolean = false
 ): Room {
   const code = generateRoomCode();
+  console.log(`Creating room with code: ${code} for host: ${hostName}`);
   const room: Room = {
     id: code,
     code,
