@@ -1,0 +1,17 @@
+[1G[0K⠙[1G[0K
+> expo-app@1.0.0 server:dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K⠙[1G[0KServing static Expo files with dynamic manifest routing
+Serving static files from /home/runner/workspace/static-build
+Expo routing: Checking expo-platform header on / and /manifest
+express server serving on port 5000
+baseUrl http://127.0.0.1:5000
+expsUrl 127.0.0.1:5000
+Player connected: GQsuomN0TMA_gbK9AAAB
+Player connected: SNEtdbgbLbTMDxmYAAAD
+Player disconnected: GQsuomN0TMA_gbK9AAAB
+Player disconnected: SNEtdbgbLbTMDxmYAAAD
+Player connected: 6SB3JqgmDKEc8IaQAAAF
+Player disconnected: 6SB3JqgmDKEc8IaQAAAF
+Player connected: buyhmBrXOJ36UvG-AAAH
